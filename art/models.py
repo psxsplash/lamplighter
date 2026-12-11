@@ -399,15 +399,7 @@ def arch():
     bmesh.ops.create_cube(bm, size=1.0, matrix=mathutils.Matrix.LocRotScale(
         (0, 0, 3.0), None, (0.6, 2.9, 0.4)))
     bm.normal_update()
-    # One texture repeat per face, so the exporter cuts no triangle.
-    uv = bm.loops.layers.uv.new()
-    for f in bm.faces:
-        axis = max(range(3), key=lambda i: abs(f.normal[i]))
-        a, b = [i for i in range(3) if i != axis]
-        lo = [min(v.co[k] for v in f.verts) for k in (a, b)]
-        hi = [max(v.co[k] for v in f.verts) for k in (a, b)]
-        for l in f.loops:
-            l[uv].uv = ((l.vert.co[a] - lo[0]) / (hi[0] - lo[0]), (l.vert.co[b] - lo[1]) / (hi[1] - lo[1]))
+    box_uv(bm)
     obj_from_bmesh("arch", bm)
     export("arch")
 
