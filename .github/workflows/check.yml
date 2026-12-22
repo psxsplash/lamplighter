@@ -8,8 +8,8 @@ on:
 # The editor and engine revisions the game is checked against. Bump both
 # together when the game starts using something newer.
 env:
-  EDITOR_REF: 54392a498d809709e1a534f12981cf359da495c7
-  ENGINE_REF: 1e4c3318a212edccd706457a75f716fc68ce31ea
+  EDITOR_REF: 2d051ad64395b655ff01eb6362e48e6f6db16307
+  ENGINE_REF: 34633e35330024895c2b0710a87f624aa8ea835c
 
 jobs:
   check:
@@ -21,6 +21,7 @@ jobs:
           repository: psxsplash/splashedit-ng
           ref: ${{ env.EDITOR_REF }}
           path: editor
+          submodules: recursive
       - uses: actions/checkout@v4
         with:
           repository: psxsplash/psxsplash
@@ -34,7 +35,7 @@ jobs:
             libxcursor-dev libxi-dev libxss-dev libxtst-dev libxkbcommon-dev libwayland-dev wayland-protocols \
             libegl1-mesa-dev libgl1-mesa-dev python3-pil
       - name: Engine
-        run: make -C engine -j4 LOADER=cdrom PREFIX=mipsel-linux-gnu FORMAT=elf32-tradlittlemips
+        run: make -C engine -j4 PREFIX=mipsel-linux-gnu FORMAT=elf32-tradlittlemips
       - name: splashpack-cli
         run: |
           cmake -S editor -B editor/build -G Ninja -DCMAKE_BUILD_TYPE=Release \

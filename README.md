@@ -96,10 +96,6 @@ plays `flame`, a looping flicker. The valley's scene script gets no
 scene carries the same sheet, without animations, for its menu cursor: a UI
 image showing the unlit lantern, cell 0.
 
-Known issue (psxsplash f671202): after a save at a shrine, a later scene
-load in the same session can crash the console; a save made in a scene
-that does not stream, or a Continue from a fresh boot, does not.
-
 ## The keep
 
 Indoors, not streamed: three rooms, each a Room box, joined by doorways that
