@@ -8,8 +8,8 @@ on:
 # The editor and engine revisions the game is checked against. Bump both
 # together when the game starts using something newer.
 env:
-  EDITOR_REF: 54392a498d809709e1a534f12981cf359da495c7
-  ENGINE_REF: 1e4c3318a212edccd706457a75f716fc68ce31ea
+  EDITOR_REF: c43c498bf35754772052e4b35c3bc25bc898c127
+  ENGINE_REF: 34633e35330024895c2b0710a87f624aa8ea835c
 
 jobs:
   check:
